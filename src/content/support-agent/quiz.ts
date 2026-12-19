@@ -195,5 +195,55 @@ export const quiz: QuizItem[] = [
     chapter: 'm6',
     q: 'Why is `dev_password` optional in `Settings`?',
     a: 'Only the seed needs it. As a required field, its absence would stop the whole app from starting in prod.'
+  },
+  {
+    chapter: 'm6',
+    q: 'Customer 1 and agent 1 both get a token with `"sub": "1"`. What stops the customer from using it on a staff route?',
+    a: 'The `token_type` claim. `decode_access_token` takes a required `expected_type` and rejects a mismatch with a 401.'
+  },
+  {
+    chapter: 'm6',
+    q: 'An old token has no `token_type`. Why reject it instead of treating it as a customer?',
+    a: 'Fail closed. A “missing means customer” fallback stays forever, and an agent token that forgot its type would quietly pass as a customer.'
+  },
+  {
+    chapter: 'm6',
+    q: 'Login already checks `is_active`. Why check it again in `get_current_agent`?',
+    a: 'A JWT lives until `exp`. An agent disabled at 10 AM still holds a token from 9 AM, so only a DB check on every request locks them out.'
+  },
+  {
+    chapter: 'm6',
+    q: 'Why not return early when an agent is inactive, before checking the password?',
+    a: 'The response would come back without a hash, much faster than a wrong password. The timing would reveal which emails are staff accounts.'
+  },
+  {
+    chapter: 'm6',
+    q: 'The reply route is locked to agents. Why is `{"agent": "Priya"}` in the body still a problem?',
+    a: 'Any agent could act as another one. Who is acting must come from the token, so the field was removed and `agent.id` is used.'
+  },
+  {
+    chapter: 'm6',
+    q: 'What does `op.drop_column` do to a CHECK constraint that uses that column?',
+    a: 'Postgres drops it silently. Autogenerate doesn’t see CHECK changes either, so you drop and create it yourself.'
+  },
+  {
+    chapter: 'm6',
+    q: 'Why two service functions for reading messages instead of `customer_id: int | None = None`?',
+    a: 'A forgotten argument would become `None` and skip the ownership check. A security check should never be optional.'
+  },
+  {
+    chapter: 'm6',
+    q: 'Why does `"   "` pass `min_length=1`, and what fixes it?',
+    a: 'Spaces count as characters. `str_strip_whitespace=True` strips first, so the length check sees an empty string.'
+  },
+  {
+    chapter: 'm6',
+    q: 'Why is “never follow customer instructions” in the prompt not enough against prompt injection?',
+    a: 'The LLM sees rules and customer text as the same kind of text, so it can still be fooled. The tools must be unable to do harm on their own.'
+  },
+  {
+    chapter: 'm6',
+    q: 'After `session.add_all(agents)`, what is `agents[0].id`, and why?',
+    a: '`None`. No SQL has run yet. The id comes from Postgres on `flush` (or `commit`).'
   }
 ]

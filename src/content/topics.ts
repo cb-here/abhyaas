@@ -20,7 +20,7 @@ export const topics: Topic[] = [
     description:
       'A support bot for an Indian electronics store. It looks up real orders, waits for a manager before any refund, and hands the chat to a human when it gets stuck.',
     stack: ['FastAPI', 'LangGraph', 'Postgres', 'SQLAlchemy'],
-    milestones: { done: 5, total: 8 },
+    milestones: { done: 6, total: 8 },
     chapters: supportAgent.chapters,
     quiz: supportAgent.quiz,
     files: supportAgent.files
