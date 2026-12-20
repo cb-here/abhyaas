@@ -5,7 +5,7 @@ import { highlight } from '@/lib/highlight'
 type CodeFile = {
   name: string
   code: string
-  language: 'python' | 'toml'
+  language: 'python' | 'toml' | 'typescript'
 }
 
 const tabLabel = (path: string) => {

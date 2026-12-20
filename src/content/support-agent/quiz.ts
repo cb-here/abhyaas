@@ -245,5 +245,55 @@ export const quiz: QuizItem[] = [
     chapter: 'm6',
     q: 'After `session.add_all(agents)`, what is `agents[0].id`, and why?',
     a: '`None`. No SQL has run yet. The id comes from Postgres on `flush` (or `commit`).'
+  },
+  {
+    chapter: 'm7',
+    q: 'The UI hides the Claim button on threads that aren’t waiting. Why does the backend still need its 409?',
+    a: 'Two agents can click Claim at the same moment, and anyone can call the API without the UI. The UI only shows; the backend decides.'
+  },
+  {
+    chapter: 'm7',
+    q: 'Why are there two cookies, `agent_token` and `customer_token`, instead of one `token`?',
+    a: 'Cookies belong to the browser, not the tab. With two names, an agent session and a customer session can live side by side, and each page reads only its own.'
+  },
+  {
+    chapter: 'm7',
+    q: 'The token cookie is set from JavaScript. What risk does that leave, and what fixes it?',
+    a: 'JavaScript can read it, so an XSS bug could steal it. An httpOnly cookie set by the backend can’t be read by scripts.'
+  },
+  {
+    chapter: 'm7',
+    q: 'Why does the list page call `getThreads({ page })` instead of `setParams` and then `getThreads()`?',
+    a: '`setState` doesn’t update the variable right away, so `getThreads()` would still read the old params and load the previous page.'
+  },
+  {
+    chapter: 'm7',
+    q: 'Why `key={threadId}` on the detail component?',
+    a: 'A new key remounts it, so every thread starts with fresh state. No effect has to reset state when the id changes.'
+  },
+  {
+    chapter: 'm7',
+    q: 'Why is the “our team will reply soon” message a note and not a chat bubble?',
+    a: 'The backend returns it but never saves it, so a bubble would disappear after a refresh.'
+  },
+  {
+    chapter: 'm7',
+    q: 'A poll answer arrives after the customer sent a new message. What goes wrong, and how is it stopped?',
+    a: 'The old list replaces the new one and the message vanishes. A version number goes up on every send, and a poll drops its answer if the version changed.'
+  },
+  {
+    chapter: 'm7',
+    q: 'Why does a bad thread id in the URL count as “not found” for both 404 and 422?',
+    a: 'A string that isn’t a UUID fails FastAPI’s validation (422) before the route runs. For the user it means the same thing.'
+  },
+  {
+    chapter: 'm7',
+    q: '`relationship("selectin")`: what does SQLAlchemy think you asked for?',
+    a: 'A relationship to a model class named `selectin`. The loading strategy must be passed as `lazy="selectin"`.'
+  },
+  {
+    chapter: 'm7',
+    q: 'Why save the thread id in a cookie named with the customer id?',
+    a: 'Another customer in the same browser gets their own cookie, so nobody reopens a thread that isn’t theirs.'
   }
 ]
